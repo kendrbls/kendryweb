@@ -1,0 +1,123 @@
+---
+const cards = [
+  {
+    title: "Diseño web que atrapa miradas",
+    desc: "Páginas modernas con animaciones fluidas y efecto 3D para que tu negocio se vea profesional desde el primer segundo.",
+    accent: "#c4f041",
+    spotlight: "rgba(196, 240, 65, 0.16)",
+    shape: "blocks",
+  },
+  {
+    title: "App Android para editar tú mismo",
+    desc: "¿Cambiaste un precio, un horario o quieres subir fotos nuevas? Lo haces desde tu celular en segundos, sin pagar cada cambio.",
+    accent: "#7dd3fc",
+    spotlight: "rgba(125, 211, 252, 0.16)",
+    shape: "ring",
+  },
+  {
+    title: "Perfecta en celular y WhatsApp",
+    desc: "Tus clientes navegan cómodo desde el teléfono y tienen un botón directo para escribirte por WhatsApp al instante.",
+    accent: "#fb923c",
+    spotlight: "rgba(251, 146, 60, 0.16)",
+    shape: "bars",
+  },
+  {
+    title: "Publicada y lista sin enredos",
+    desc: "No tienes que lidiar con cosas complicadas: me encargo de dejarla funcionando en línea con tu nombre en internet.",
+    accent: "#86efac",
+    spotlight: "rgba(134, 239, 172, 0.16)",
+    shape: "clover",
+  },
+];
+---
+
+<section id="servicios" class="relative py-14 lg:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div
+      data-reveal-up
+      class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"
+    >
+      <h2 class="font-['Space_Grotesk'] text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Todo lo necesario,{" "}
+        <span class="font-['Caveat'] text-4xl font-bold text-[#c4f041] sm:text-5xl">
+          sin lenguaje enredado
+        </span>
+      </h2>
+      <p class="max-w-md text-sm text-[#b8c0cc] sm:text-base">
+        Pensado para negocios reales que quieren verse bien y actualizar su información fácil.
+      </p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        cards.map((card) => (
+          <article
+            data-reveal-3d
+            class="bento-card tilt-3d-card liquid-glass-surface group relative overflow-hidden rounded-[1.85rem] p-6 transition-colors duration-300 hover:border-white/30 sm:p-7"
+            style={`--spotlight-color: ${card.spotlight};`}
+          >
+            {/* Internal refraction glow orb behind the Liquid Glass */}
+            <div
+              class="pointer-events-none absolute -top-14 -right-14 h-44 w-44 rounded-full opacity-25 blur-3xl transition-opacity duration-500 group-hover:opacity-45"
+              style={`background-color: ${card.accent};`}
+              aria-hidden="true"
+            />
+            <div
+              class="pointer-events-none absolute -bottom-16 -left-16 h-36 w-36 rounded-full opacity-12 blur-3xl transition-opacity duration-500 group-hover:opacity-28"
+              style={`background-color: ${card.accent};`}
+              aria-hidden="true"
+            />
+
+            <div class="tilt-pop flex items-start justify-between gap-4">
+              {/* 3D Liquid Glass Jewel icon box */}
+              <div
+                class="liquid-glass-jewel flex h-14 w-16 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3"
+                style={`--jewel-color: ${card.accent};`}
+                aria-hidden="true"
+              >
+                {card.shape === "blocks" && (
+                  <svg viewBox="0 0 64 44" class="bento-icon-svg h-9 w-11" fill="currentColor">
+                    <rect class="svg-block-1" x="4" y="6" width="24" height="14" rx="4" />
+                    <rect class="svg-block-2" x="34" y="6" width="26" height="32" rx="6" />
+                    <rect class="svg-block-3" x="4" y="24" width="24" height="14" rx="4" />
+                  </svg>
+                )}
+                {card.shape === "ring" && (
+                  <svg viewBox="0 0 64 44" class="bento-icon-svg h-9 w-11" fill="none" stroke="currentColor" stroke-width="5.5">
+                    <rect x="18" y="4" width="28" height="36" rx="7" />
+                    <circle class="svg-ring-dot" cx="32" cy="29" r="3" fill="currentColor" stroke="none" />
+                  </svg>
+                )}
+                {card.shape === "bars" && (
+                  <svg viewBox="0 0 64 44" class="bento-icon-svg h-9 w-11" fill="currentColor">
+                    <rect class="svg-bar svg-bar-1" x="8" y="14" width="8" height="16" rx="4" />
+                    <rect class="svg-bar svg-bar-2" x="21" y="6" width="8" height="32" rx="4" />
+                    <rect class="svg-bar svg-bar-3" x="34" y="12" width="8" height="20" rx="4" />
+                    <rect class="svg-bar svg-bar-4" x="47" y="4" width="8" height="36" rx="4" />
+                  </svg>
+                )}
+                {card.shape === "clover" && (
+                  <svg viewBox="0 0 64 44" class="bento-icon-svg h-9 w-11" fill="currentColor">
+                    <g class="svg-clover">
+                      <circle cx="24" cy="15" r="8.5" />
+                      <circle cx="40" cy="15" r="8.5" />
+                      <circle cx="24" cy="29" r="8.5" />
+                      <circle cx="40" cy="29" r="8.5" />
+                    </g>
+                  </svg>
+                )}
+              </div>
+            </div>
+
+            <h3 class="mt-6 font-['Space_Grotesk'] text-xl font-bold text-white sm:text-2xl">
+              {card.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#c2c9d4] sm:text-base">
+              {card.desc}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

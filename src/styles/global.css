@@ -1,0 +1,621 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --color-obsidian: #090a0f;
+  --color-surface: #11131b;
+  --color-surface-elevated: #171a24;
+  --color-lime-electric: #c4f041;
+  --color-cyan-glow: #7dd3fc;
+  --color-coral-warm: #fb923c;
+  --color-mint-soft: #86efac;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-base: #07080d;
+  --bg-surface: #11131b;
+  --bg-elevated: #171a24;
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --grid-line-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #f4f4f5;
+  --text-muted: #b8c0cc;
+  --accent-lime: #c4f041;
+  --accent-cyan: #7dd3fc;
+  --accent-coral: #fb923c;
+  --accent-mint: #86efac;
+
+  --scrollbar-track: #0b0d14;
+  --scrollbar-thumb: #3b4254;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar {
+    width: 10px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+html {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  accent-color: var(--accent-lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Smooth scrolling compatibility with Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top scroll progress bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 60;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #c4f041 0%, #7dd3fc 52%, #fb923c 100%);
+  box-shadow: 0 0 12px rgba(196, 240, 65, 0.55);
+  pointer-events: none;
+}
+
+/* Subtle cinematic studio grain overlay */
+.studio-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Architectural blueprint grid inspired by Loopsii, adapted for dark studio */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* ================================
+   LIQUID GLASS 3D DESIGN SYSTEM
+   ================================ */
+.liquid-glass-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.088) 0%,
+    rgba(255, 255, 255, 0.022) 52%,
+    rgba(255, 255, 255, 0.056) 100%
+  );
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+    0 24px 64px rgba(0, 0, 0, 0.56);
+}
+
+.liquid-glass-lime {
+  background: linear-gradient(
+    135deg,
+    rgba(196, 240, 65, 0.23) 0%,
+    rgba(196, 240, 65, 0.075) 52%,
+    rgba(196, 240, 65, 0.16) 100%
+  );
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  border: 1px solid rgba(196, 240, 65, 0.45);
+  box-shadow:
+    inset 0 1px 1.5px rgba(238, 255, 185, 0.52),
+    inset 0 -14px 36px rgba(196, 240, 65, 0.14),
+    0 24px 72px rgba(196, 240, 65, 0.16),
+    0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.liquid-glass-pill {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(16, 20, 32, 0.62) 100%
+  );
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.35),
+    0 10px 24px rgba(0, 0, 0, 0.48);
+}
+
+/* 3D Liquid Glass prism box for the Hero rotating keyword */
+.prism-stage {
+  display: inline-block;
+  perspective: 900px;
+  vertical-align: baseline;
+  margin-inline: 0.04em;
+}
+
+.liquid-glass-prism {
+  --prism-color: #c4f041;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 9.4ch;
+  box-sizing: border-box;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0.05em 0.34em 0.12em;
+  border-radius: 0.36em;
+  overflow: hidden;
+  color: #ffffff;
+  text-shadow:
+    0 2px 14px color-mix(in oklab, var(--prism-color) 65%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.65);
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--prism-color) 32%, rgba(255, 255, 255, 0.2)) 0%,
+    color-mix(in oklab, var(--prism-color) 16%, rgba(14, 18, 28, 0.62)) 52%,
+    color-mix(in oklab, var(--prism-color) 28%, rgba(255, 255, 255, 0.08)) 100%
+  );
+  border: 1px solid color-mix(in oklab, var(--prism-color) 58%, white 32%);
+  backdrop-filter: blur(20px) saturate(195%);
+  -webkit-backdrop-filter: blur(20px) saturate(195%);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.62),
+    inset 0 -3px 10px color-mix(in oklab, var(--prism-color) 38%, transparent),
+    0 4px 0 color-mix(in oklab, var(--prism-color) 42%, #0a0c12),
+    0 6px 0 rgba(8, 10, 16, 0.85),
+    0 14px 32px color-mix(in oklab, var(--prism-color) 32%, rgba(0, 0, 0, 0.5));
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.liquid-glass-prism::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(255, 255, 255, 0.06) 56%,
+    transparent 68%
+  );
+  transform: translateX(-35%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .liquid-glass-prism::after {
+    animation: prismSheen 5.5s ease-in-out infinite;
+  }
+}
+
+@keyframes prismSheen {
+  0%, 55% { transform: translateX(-55%); }
+  100% { transform: translateX(65%); }
+}
+
+.liquid-glass-prism.is-flipping {
+  opacity: 0;
+  transform: rotateX(-78deg) scale(0.92) translateY(0.08em);
+}
+
+/* 3D Liquid Glass Jewel icon box inside Services Bento */
+.liquid-glass-jewel {
+  --jewel-color: #c4f041;
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--jewel-color) 30%, rgba(255, 255, 255, 0.16)) 0%,
+    color-mix(in oklab, var(--jewel-color) 14%, rgba(12, 16, 26, 0.65)) 60%,
+    color-mix(in oklab, var(--jewel-color) 24%, rgba(255, 255, 255, 0.06)) 100%
+  );
+  border: 1px solid color-mix(in oklab, var(--jewel-color) 52%, white 24%);
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -8px 18px color-mix(in oklab, var(--jewel-color) 24%, transparent),
+    0 12px 28px color-mix(in oklab, var(--jewel-color) 22%, rgba(0, 0, 0, 0.45));
+  color: color-mix(in oklab, var(--jewel-color) 88%, white 12%);
+}
+
+/* Specular studio glass panel border (kept for compatibility) */
+.glass-panel {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+.blueprint-frame {
+  position: relative;
+  border: 1px solid var(--grid-line-strong);
+}
+
+.blueprint-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background-color: var(--accent-lime);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.blueprint-corner--tl { top: -4px; left: -4px; }
+.blueprint-corner--tr { top: -4px; right: -4px; }
+.blueprint-corner--bl { bottom: -4px; left: -4px; }
+.blueprint-corner--br { bottom: -4px; right: -4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .corner-pulse {
+    animation: cornerGlow 3.2s ease-in-out infinite alternate;
+  }
+  .corner-pulse:nth-child(even) {
+    animation-delay: 1.6s;
+  }
+}
+
+@keyframes cornerGlow {
+  0% {
+    opacity: 0.7;
+    box-shadow: 0 0 0px rgba(196, 240, 65, 0);
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(196, 240, 65, 0.8);
+  }
+}
+
+/* Navbar scroll morph + active state */
+#main-navbar {
+  transition:
+    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#main-navbar.is-scrolled {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(11, 14, 22, 0.76) 55%,
+    rgba(196, 240, 65, 0.08) 100%
+  );
+  border-color: rgba(196, 240, 65, 0.28);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.32),
+    0 18px 50px rgba(0, 0, 0, 0.7);
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+  max-width: 58rem;
+}
+
+.nav-link-active {
+  color: #ffffff !important;
+  position: relative;
+}
+
+.nav-link-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--accent-lime);
+}
+
+/* Variable-font weight hover micro-interaction */
+.weight-hover {
+  font-variation-settings: "wght" 500;
+  transition: font-variation-settings 0.25s ease, color 0.25s ease;
+}
+
+.weight-hover:hover,
+.weight-hover:focus-visible {
+  font-variation-settings: "wght" 700;
+  color: #ffffff;
+}
+
+/* Pill CTA split arrow hover morph */
+.pill-cta-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pill-cta-arrow,
+.pill-cta-label {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pill-cta-group:hover .pill-cta-arrow {
+    transform: translateX(-4px) rotate(12deg);
+  }
+  .pill-cta-group:hover .pill-cta-label {
+    transform: translateX(3px);
+  }
+}
+
+/* 3D interactive tilt cards + cursor spotlight */
+.tilt-3d-card {
+  position: relative;
+  transform-style: preserve-3d;
+  --mx: 50%;
+  --my: 50%;
+  --spotlight-color: rgba(196, 240, 65, 0.14);
+}
+
+.tilt-3d-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    var(--spotlight-color),
+    transparent 62%
+  );
+  z-index: 1;
+}
+
+.tilt-3d-card > :not(.absolute) {
+  position: relative;
+  z-index: 2;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt-3d-card:hover::before {
+    opacity: 1;
+  }
+  .tilt-3d-card {
+    will-change: transform;
+  }
+  .tilt-pop {
+    transform: translateZ(26px);
+  }
+}
+
+/* Custom quote banner subtle shimmer border */
+.quote-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(196, 240, 65, 0.1) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quote-banner:hover::before {
+    animation: shimmerSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@keyframes shimmerSweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Micro-animations inside Services Bento SVG icons */
+@media (prefers-reduced-motion: no-preference) {
+  .bento-icon-svg .svg-block-1,
+  .bento-icon-svg .svg-block-2,
+  .bento-icon-svg .svg-block-3,
+  .bento-icon-svg .svg-ring-dot,
+  .bento-icon-svg .svg-bar,
+  .bento-icon-svg .svg-clover {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bento-card:hover .svg-block-1 {
+    transform: translate(-2px, -2px);
+  }
+  .bento-card:hover .svg-block-2 {
+    transform: translate(2px, 0px) scale(1.04);
+  }
+  .bento-card:hover .svg-block-3 {
+    transform: translate(-2px, 2px);
+  }
+  .bento-card:hover .svg-ring-dot {
+    animation: dotPulse 0.85s ease-in-out infinite alternate;
+  }
+  .bento-card:hover .svg-bar {
+    animation: barWave 0.9s ease-in-out infinite alternate;
+  }
+  .bento-card:hover .svg-bar-2 { animation-delay: 0.12s; }
+  .bento-card:hover .svg-bar-3 { animation-delay: 0.24s; }
+  .bento-card:hover .svg-bar-4 { animation-delay: 0.36s; }
+  .bento-card:hover .svg-clover {
+    transform: rotate(90deg) scale(1.04);
+  }
+}
+
+@keyframes dotPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.6); }
+}
+
+@keyframes barWave {
+  from { transform: scaleY(0.7); }
+  to { transform: scaleY(1.12); }
+}
+
+/* Magnetic button smoothing */
+.magnetic-btn {
+  display: inline-flex;
+  will-change: transform;
+}
+
+/* Unified fluid animations for all buttons and CTA links */
+.btn-animated {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn-animated::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 80%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-animated svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-animated:hover {
+    transform: translateY(-2px);
+  }
+  .btn-animated:active {
+    transform: translateY(0px) scale(0.97);
+  }
+  .btn-animated:hover::after {
+    transform: translateX(115%);
+  }
+  .btn-animated:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Subtle variant for card-style step buttons so icon doesn't fly away */
+.btn-step-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-step-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 75%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-step-card:hover::after {
+    transform: translateX(115%);
+  }
+  .btn-step-card:active {
+    transform: scale(0.985);
+  }
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 3px;
+}
+
+/* Offscreen canvas container optimization */
+.heavy-3d-stage {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+/* Forced colors mode support */
+@media (forced-colors: active) {
+  .blueprint-frame,
+  .liquid-glass-surface,
+  .liquid-glass-lime,
+  .liquid-glass-prism,
+  .liquid-glass-jewel,
+  .bento-card,
+  .pricing-card {
+    border: 1px solid CanvasText;
+  }
+  .blueprint-corner {
+    background-color: Highlight;
+  }
+  .scroll-progress-bar {
+    background: Highlight;
+  }
+}

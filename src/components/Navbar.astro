@@ -1,0 +1,111 @@
+---
+const whatsappUrl =
+  "https://wa.me/50684531250?text=Hola%20Kendry%2C%20me%20interesa%20cotizar%20una%20p%C3%A1gina%20web";
+---
+
+<header class="fixed inset-x-0 top-4 z-40 px-4 sm:px-6">
+  <nav
+    id="main-navbar"
+    aria-label="Navegación principal"
+    class="liquid-glass-surface mx-auto flex max-w-5xl items-center justify-between rounded-full px-3 py-2"
+  >
+    <!-- Brand -->
+    <a
+      href="#"
+      class="group flex items-center gap-2.5 rounded-full px-2.5 py-1 text-base font-bold tracking-tight text-white"
+    >
+      <span
+        class="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#c4f041] text-[#090a0f] transition-transform duration-300 group-hover:rotate-12"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 5v14M6 12l8-7M9.5 9.5 16 19" />
+        </svg>
+      </span>
+      <span class="font-['Space_Grotesk'] text-lg">
+        Kendry<span class="text-[#c4f041]">.dev</span>
+      </span>
+    </a>
+
+    <!-- Desktop Links -->
+    <div class="hidden items-center gap-7 text-sm text-[#b4bcc8] md:flex">
+      <a href="#como-funciona" data-nav-link="como-funciona" class="weight-hover py-1">Cómo funciona</a>
+      <a href="#servicios" data-nav-link="servicios" class="weight-hover py-1">Servicios</a>
+      <a href="#planes" data-nav-link="planes" class="weight-hover py-1">Planes</a>
+      <a href="#contacto" data-nav-link="contacto" class="weight-hover py-1">Contacto</a>
+    </div>
+
+    <!-- Right CTA + Mobile Toggle -->
+    <div class="flex items-center gap-2">
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="pill-cta-group magnetic-btn"
+        aria-label="Cotizar por WhatsApp"
+      >
+        <span
+          class="pill-cta-arrow flex h-9 w-9 items-center justify-center rounded-full bg-[#c4f041] text-[#090a0f]"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 14 14 6M8 6h6v6" />
+          </svg>
+        </span>
+        <span
+          class="pill-cta-label btn-animated rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#090a0f] sm:text-sm"
+        >
+          Cotizar web
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Abrir menú"
+        class="btn-animated flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white md:hidden"
+      >
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile dropdown -->
+  <div
+    id="mobile-menu"
+    hidden
+    class="mx-auto mt-2 max-w-5xl rounded-3xl border border-white/15 bg-[#0e1018]/95 p-4 backdrop-blur-xl md:hidden"
+  >
+    <div class="flex flex-col gap-2 text-sm font-medium text-[#e4e4e7]">
+      <a href="#como-funciona" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-white/5">Cómo funciona</a>
+      <a href="#servicios" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-white/5">Servicios</a>
+      <a href="#planes" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-white/5">Planes y precios</a>
+      <a href="#contacto" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-white/5">Contacto directo</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  const links = document.querySelectorAll(".mobile-nav-link");
+
+  if (btn && menu) {
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      menu.hidden = expanded;
+    });
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        btn.setAttribute("aria-expanded", "false");
+        menu.hidden = true;
+      });
+    });
+  }
+</script>

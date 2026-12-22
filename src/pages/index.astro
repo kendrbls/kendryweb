@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import HowItWorks from "../components/HowItWorks";
+import ServicesBento from "../components/ServicesBento.astro";
+import Pricing from "../components/Pricing.astro";
+import FooterCTA from "../components/FooterCTA.astro";
+import AmbientStage from "../components/three/AmbientStage";
+import MotionController from "../components/MotionController";
+---
+
+<Layout>
+  <!-- Top scroll progress gradient indicator -->
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+  <!-- Subtle cinematic studio grain -->
+  <div class="studio-grain" aria-hidden="true"></div>
+  <!-- Fixed scroll-reactive 3D background stage -->
+  <AmbientStage client:load />
+  <!-- Global Lenis smooth scroll + GSAP choreography + 3D card tilt -->
+  <MotionController client:load />
+
+  <Navbar />
+  <main id="contenido" class="relative z-10">
+    <Hero />
+    <HowItWorks client:load />
+    <ServicesBento />
+    <Pricing />
+    <FooterCTA />
+  </main>
+</Layout>
