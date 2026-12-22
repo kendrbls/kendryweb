@@ -63,8 +63,9 @@ export default function HowItWorks() {
     let isTabActive = !document.hidden;
 
     const positionPills = (elapsedSec: number) => {
-      const rx = 132;
-      const ry = 92;
+      const compact = window.innerWidth < 480;
+      const rx = compact ? 102 : 132;
+      const ry = compact ? 74 : 92;
       const p = progressRef.current;
 
       pillRefs.current.forEach((el, i) => {
@@ -159,6 +160,36 @@ export default function HowItWorks() {
         }
       );
 
+      // Mobile / tablet scroll-driven orbit acceleration + automatic active step highlight
+      mm.add(
+        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          ScrollTrigger.create({
+            trigger: sectionRef.current,
+            start: "top 85%",
+            end: "bottom 20%",
+            scrub: 0.5,
+            onUpdate: (self) => {
+              progressRef.current = self.progress;
+              if (progressFillRef.current) {
+                gsap.set(progressFillRef.current, { scaleY: Math.max(0.15, self.progress) });
+              }
+            },
+          });
+
+          const stepCards = gsap.utils.toArray<HTMLElement>("[data-step-card]");
+          stepCards.forEach((card, idx) => {
+            ScrollTrigger.create({
+              trigger: card,
+              start: "top 68%",
+              end: "bottom 32%",
+              onEnter: () => setActiveStep(idx),
+              onEnterBack: () => setActiveStep(idx),
+            });
+          });
+        }
+      );
+
       return () => mm.revert();
     },
     { scope: sectionRef }
@@ -170,7 +201,7 @@ export default function HowItWorks() {
     <section
       id="como-funciona"
       ref={sectionRef}
-      className="relative py-8 lg:py-10"
+      className="relative scroll-mt-24 py-8 lg:py-10"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div
@@ -253,6 +284,7 @@ export default function HowItWorks() {
               return (
                 <button
                   key={step.num}
+                  data-step-card
                   type="button"
                   onClick={() => {
                     setActiveStep(idx);

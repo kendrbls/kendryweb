@@ -155,32 +155,68 @@ export default function MotionController() {
           });
         });
 
-        // 3. 3D perspective card reveals (grouped per parent container)
-        const reveal3DContainers = new Set<HTMLElement>();
-        document.querySelectorAll<HTMLElement>('[data-reveal-3d]').forEach((el) => {
-          if (el.parentElement) reveal3DContainers.add(el.parentElement);
+        // 3. 3D perspective card reveals — desktop staggered reveal, mobile scroll-scrubbed 3D tilt + spotlight
+        mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+          const reveal3DContainers = new Set<HTMLElement>();
+          document.querySelectorAll<HTMLElement>('[data-reveal-3d]').forEach((el) => {
+            if (el.parentElement) reveal3DContainers.add(el.parentElement);
+          });
+
+          reveal3DContainers.forEach((parent) => {
+            const cards = Array.from(
+              parent.querySelectorAll<HTMLElement>(':scope > [data-reveal-3d]')
+            );
+            if (!cards.length) return;
+            gsap.from(cards, {
+              y: 44,
+              rotateX: 11,
+              opacity: 0,
+              transformPerspective: 1100,
+              transformOrigin: 'center bottom',
+              duration: 0.85,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: parent,
+                start: 'top 88%',
+                once: true,
+              },
+            });
+          });
         });
 
-        reveal3DContainers.forEach((parent) => {
-          const cards = Array.from(
-            parent.querySelectorAll<HTMLElement>(':scope > [data-reveal-3d]')
-          );
-          if (!cards.length) return;
-          gsap.from(cards, {
-            y: 44,
-            rotateX: 11,
-            opacity: 0,
-            transformPerspective: 1100,
-            transformOrigin: 'center bottom',
-            duration: 0.85,
-            stagger: 0.12,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: parent,
-              start: 'top 88%',
-              once: true,
-            },
+        mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+          gsap.utils.toArray<HTMLElement>('.tilt-3d-card').forEach((card, idx) => {
+            const dir = idx % 2 === 0 ? 1 : -1;
+            gsap.fromTo(
+              card,
+              {
+                rotateX: 8,
+                rotateY: dir * -3,
+                scale: 0.965,
+                y: 26,
+                transformPerspective: 900,
+              },
+              {
+                rotateX: -5,
+                rotateY: dir * 2.5,
+                scale: 1,
+                y: -6,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: card,
+                  start: 'top 94%',
+                  end: 'bottom 12%',
+                  scrub: 0.55,
+                  onUpdate: (self) => {
+                    const p = self.progress;
+                    card.style.setProperty('--mx', `${(18 + p * 64).toFixed(1)}%`);
+                    card.style.setProperty('--my', `${(12 + p * 76).toFixed(1)}%`);
+                  },
+                },
+              }
+            );
           });
         });
 

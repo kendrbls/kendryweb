@@ -216,7 +216,9 @@ class OrbitErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-full w-full rounded-full bg-[radial-gradient(circle,rgba(196,240,65,0.22),transparent_65%)]" />
+        <div className="flex h-full w-full items-center justify-center">
+          <div className="h-32 w-32 rounded-full bg-[#c4f041] shadow-[0_0_55px_rgba(196,240,65,0.45)]" />
+        </div>
       );
     }
     return this.props.children;

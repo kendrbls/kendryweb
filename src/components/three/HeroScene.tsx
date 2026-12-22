@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Float, Lightformer, PerformanceMonitor, RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 
@@ -109,6 +109,9 @@ function SyncPulses({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 function WebAndMobileSculpture({ reducedMotion, pointerRef, scrollRatioRef }: SceneContentProps) {
+  const viewportWidth = useThree((state) => state.viewport.width);
+  const sculptureScale = viewportWidth < 4.4 ? 0.76 : viewportWidth < 5.2 ? 0.86 : 1;
+
   const rigRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
   const ring2Ref = useRef<THREE.Mesh>(null);
@@ -116,15 +119,16 @@ function WebAndMobileSculpture({ reducedMotion, pointerRef, scrollRatioRef }: Sc
   const cursorLightRef = useRef<THREE.PointLight>(null);
 
   useFrame((state, delta) => {
+    const t = state.clock.elapsedTime;
     if (cursorLightRef.current) {
       cursorLightRef.current.position.x = THREE.MathUtils.lerp(
         cursorLightRef.current.position.x,
-        pointerRef.current.x * 3.4,
+        pointerRef.current.x * 3.4 + (reducedMotion ? 0 : Math.sin(t * 0.8) * 1.4),
         0.09
       );
       cursorLightRef.current.position.y = THREE.MathUtils.lerp(
         cursorLightRef.current.position.y,
-        -pointerRef.current.y * 2.2,
+        -pointerRef.current.y * 2.2 + (reducedMotion ? 0 : Math.cos(t * 0.65) * 0.9),
         0.09
       );
     }
@@ -132,8 +136,11 @@ function WebAndMobileSculpture({ reducedMotion, pointerRef, scrollRatioRef }: Sc
     if (reducedMotion) return;
 
     const scrollRatio = scrollRatioRef.current ?? 0;
-    const targetX = pointerRef.current.y * 0.22 + scrollRatio * 0.28;
-    const targetY = -0.25 + pointerRef.current.x * 0.35 + scrollRatio * 0.42;
+    // Organic continuous sway so mobile/touch users see lively 3D motion without a mouse
+    const swayX = Math.sin(t * 0.65) * 0.085;
+    const swayY = Math.cos(t * 0.45) * 0.16;
+    const targetX = pointerRef.current.y * 0.22 + scrollRatio * 0.28 + swayX;
+    const targetY = -0.25 + pointerRef.current.x * 0.35 + scrollRatio * 0.42 + swayY;
 
     if (rigRef.current) {
       rigRef.current.rotation.x = THREE.MathUtils.lerp(rigRef.current.rotation.x, targetX, 0.06);
@@ -169,7 +176,7 @@ function WebAndMobileSculpture({ reducedMotion, pointerRef, scrollRatioRef }: Sc
         color="#f0f9ff"
       />
 
-      <group ref={rigRef} position={[-0.1, 0.05, 0]} rotation={[0.08, -0.25, 0]}>
+      <group ref={rigRef} position={[-0.1, 0.05, 0]} rotation={[0.08, -0.25, 0]} scale={sculptureScale}>
         {/* Main floating dark-glass website slab */}
         <Float
           speed={reducedMotion ? 0 : 1.6}

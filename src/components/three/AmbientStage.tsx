@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Float, PerformanceMonitor } from '@react-three/drei';
 import * as THREE from 'three';
 
@@ -20,6 +20,11 @@ function AmbientGeometry({
   pointerRef: React.RefObject<{ x: number; y: number }>;
   scrollProgressRef: React.RefObject<number>;
 }) {
+  const viewportWidth = useThree((state) => state.viewport.width);
+  const spread = Math.min(4.6, Math.max(1.55, viewportWidth * 0.36));
+  const isCompact = viewportWidth < 6.5;
+  const geomScale = isCompact ? 0.72 : 1;
+
   const groupRef = useRef<THREE.Group>(null);
   const ringARef = useRef<THREE.Mesh>(null);
   const ringBRef = useRef<THREE.Mesh>(null);
@@ -82,19 +87,20 @@ function AmbientGeometry({
     if (reducedMotion) return;
 
     if (groupRef.current) {
+      const t = state.clock.elapsedTime;
       groupRef.current.position.y = THREE.MathUtils.lerp(
         groupRef.current.position.y,
-        scrollProgress * 5.2 - 1.2,
+        scrollProgress * 5.2 - 1.2 + Math.sin(t * 0.55) * 0.22,
         0.06
       );
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
-        scrollProgress * Math.PI * 0.55 + pointerRef.current.x * 0.12,
+        scrollProgress * Math.PI * 0.75 + pointerRef.current.x * 0.12 + Math.sin(t * 0.35) * 0.15,
         0.05
       );
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
-        pointerRef.current.y * 0.06,
+        pointerRef.current.y * 0.06 + Math.cos(t * 0.4) * 0.06,
         0.05
       );
     }
@@ -163,71 +169,71 @@ function AmbientGeometry({
         </points>
 
         {/* Left upper luminous ring */}
-        <mesh ref={ringARef} position={[-4.6, 1.4, -3.5]} rotation={[1.15, 0.25, 0]}>
-          <torusGeometry args={[1.9, 0.018, 12, 96]} />
+        <mesh ref={ringARef} position={[-spread, 1.4, -3.5]} rotation={[1.15, 0.25, 0]} scale={geomScale}>
+          <torusGeometry args={[1.9, 0.022, 12, 96]} />
           <meshStandardMaterial
             color="#c4f041"
             emissive="#c4f041"
-            emissiveIntensity={0.9}
+            emissiveIntensity={1.05}
             transparent
-            opacity={0.3}
+            opacity={isCompact ? 0.42 : 0.3}
           />
         </mesh>
 
         {/* Right middle cyan ring */}
-        <mesh ref={ringBRef} position={[4.8, -1.9, -4.2]} rotation={[0.7, -0.45, 0.2]}>
-          <torusGeometry args={[2.35, 0.016, 12, 96]} />
+        <mesh ref={ringBRef} position={[spread, -1.9, -4.2]} rotation={[0.7, -0.45, 0.2]} scale={geomScale}>
+          <torusGeometry args={[2.35, 0.02, 12, 96]} />
           <meshStandardMaterial
             color="#7dd3fc"
             emissive="#7dd3fc"
-            emissiveIntensity={0.85}
+            emissiveIntensity={0.95}
             transparent
-            opacity={0.28}
+            opacity={isCompact ? 0.38 : 0.28}
           />
         </mesh>
 
         {/* Sculpted metallic-dark floating solids distributed across scroll height */}
         <Float speed={reducedMotion ? 0 : 1.1} floatIntensity={reducedMotion ? 0 : 0.45}>
-          <mesh ref={octaRef} position={[-4.2, -2.4, -2.2]}>
+          <mesh ref={octaRef} position={[-spread * 0.88, -2.4, -2.2]} scale={geomScale}>
             <octahedronGeometry args={[0.72, 0]} />
             <meshPhysicalMaterial
               color="#121726"
               emissive="#7dd3fc"
-              emissiveIntensity={0.18}
+              emissiveIntensity={0.28}
               metalness={0.75}
               roughness={0.18}
               wireframe={false}
               transparent
-              opacity={0.72}
+              opacity={0.76}
             />
           </mesh>
         </Float>
 
         <Float speed={reducedMotion ? 0 : 1.3} floatIntensity={reducedMotion ? 0 : 0.5}>
-          <mesh ref={icoRef} position={[4.4, 2.2, -3.2]}>
+          <mesh ref={icoRef} position={[spread * 0.92, 2.2, -3.2]} scale={geomScale}>
             <icosahedronGeometry args={[0.68, 0]} />
             <meshStandardMaterial
               color="#fb923c"
               emissive="#fb923c"
-              emissiveIntensity={0.35}
+              emissiveIntensity={0.45}
               wireframe
               transparent
-              opacity={0.32}
+              opacity={isCompact ? 0.45 : 0.32}
             />
           </mesh>
         </Float>
 
         <Float speed={reducedMotion ? 0 : 0.9} floatIntensity={reducedMotion ? 0 : 0.4}>
-          <mesh ref={torusKnotRef} position={[3.9, -5.2, -3.4]}>
+          <mesh ref={torusKnotRef} position={[spread * 0.82, -5.0, -3.4]} scale={geomScale}>
             <torusKnotGeometry args={[0.78, 0.16, 72, 12]} />
             <meshPhysicalMaterial
               color="#0f172a"
               emissive="#86efac"
-              emissiveIntensity={0.22}
+              emissiveIntensity={0.32}
               metalness={0.8}
               roughness={0.22}
               transparent
-              opacity={0.55}
+              opacity={0.62}
             />
           </mesh>
         </Float>

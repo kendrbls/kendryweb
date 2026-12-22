@@ -429,6 +429,36 @@ body {
   }
 }
 
+/* Mobile / touch: keep Liquid Glass spotlight shimmer and jewel float alive */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .tilt-3d-card {
+    will-change: transform;
+  }
+  .tilt-3d-card::before {
+    opacity: 0.72;
+  }
+  .liquid-glass-jewel {
+    animation: jewelFloat 4.2s ease-in-out infinite;
+  }
+  .bento-card:nth-child(2) .liquid-glass-jewel { animation-delay: 0.8s; }
+  .bento-card:nth-child(3) .liquid-glass-jewel { animation-delay: 1.6s; }
+  .bento-card:nth-child(4) .liquid-glass-jewel { animation-delay: 2.4s; }
+
+  .btn-animated::after {
+    animation: mobileBtnSheen 4.8s ease-in-out infinite;
+  }
+}
+
+@keyframes jewelFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes mobileBtnSheen {
+  0%, 72% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
 /* Custom quote banner subtle shimmer border */
 .quote-banner {
   position: relative;
