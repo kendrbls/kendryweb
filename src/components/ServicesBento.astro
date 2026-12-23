@@ -8,8 +8,8 @@ const cards = [
     shape: "blocks",
   },
   {
-    title: "App Android para editar tú mismo",
-    desc: "¿Cambiaste un precio, un horario o quieres subir fotos nuevas? Lo haces desde tu celular en segundos, sin pagar cada cambio.",
+    title: "App en tu celular para editar tú mismo",
+    desc: "¿Cambiaste un precio, un horario o quieres subir fotos nuevas? Lo haces desde tu Android o iPhone en segundos, sin pagar cada cambio.",
     accent: "#7dd3fc",
     spotlight: "rgba(125, 211, 252, 0.16)",
     shape: "ring",
@@ -54,7 +54,7 @@ const cards = [
           <article
             data-reveal-3d
             class="bento-card tilt-3d-card liquid-glass-surface group relative overflow-hidden rounded-[1.85rem] p-6 transition-colors duration-300 hover:border-white/30 sm:p-7"
-            style={`--spotlight-color: ${card.spotlight};`}
+            style={`--spotlight-color: ${card.spotlight}; --card-accent: ${card.accent}80;`}
           >
             {/* Internal refraction glow orb behind the Liquid Glass */}
             <div

@@ -13,7 +13,7 @@ export default function MotionController() {
     const progressBar = document.querySelector<HTMLElement>('.scroll-progress-bar');
     const navbar = document.getElementById('main-navbar');
 
-    const sectionIds = ['como-funciona', 'servicios', 'planes', 'contacto'];
+    const sectionIds = ['como-funciona', 'servicios', 'ejemplos', 'planes', 'contacto'];
     const navLinks = Array.from(
       document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')
     );
@@ -236,10 +236,59 @@ export default function MotionController() {
             },
           });
         });
+
+        // 5. Dedicated workflow section choreography ("¿Cómo trabajamos tu página?")
+        const trackFill = document.querySelector<HTMLElement>('.workflow-track-fill');
+        if (trackFill) {
+          gsap.to(trackFill, {
+            scaleX: 1,
+            duration: 1.15,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: trackFill.closest('[data-workflow-grid]') || trackFill,
+              start: 'top 84%',
+              once: true,
+            },
+          });
+        }
+
+        const workflowCards = gsap.utils.toArray<HTMLElement>('.workflow-step-card');
+        if (workflowCards.length) {
+          mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+            gsap.from(workflowCards, {
+              y: 36,
+              rotateX: 14,
+              scale: 0.95,
+              opacity: 0,
+              transformPerspective: 1000,
+              transformOrigin: 'center bottom',
+              duration: 0.8,
+              stagger: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: workflowCards[0].parentElement,
+                start: 'top 86%',
+                once: true,
+              },
+            });
+          });
+
+          mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+            workflowCards.forEach((card) => {
+              ScrollTrigger.create({
+                trigger: card,
+                start: 'top 76%',
+                end: 'bottom 24%',
+                toggleClass: 'is-step-lit',
+              });
+            });
+          });
+        }
       });
     });
 
-    // Interactive 3D tilt + cursor spotlight + magnetic buttons using gsap.quickTo
+    // Interactive 3D tilt + lift + inner parallax + cursor spotlight + magnetic buttons using gsap.quickTo
     const cleanupHandlers: Array<() => void> = [];
     if (isFinePointer && !prefersReduced) {
       const tiltCards = Array.from(
@@ -247,34 +296,64 @@ export default function MotionController() {
       );
       tiltCards.forEach((card) => {
         gsap.set(card, { transformPerspective: 1000 });
-        const rotateXTo = gsap.quickTo(card, 'rotateX', { duration: 0.35, ease: 'power2.out' });
-        const rotateYTo = gsap.quickTo(card, 'rotateY', { duration: 0.35, ease: 'power2.out' });
+        const rotateXTo = gsap.quickTo(card, 'rotateX', { duration: 0.3, ease: 'power2.out' });
+        const rotateYTo = gsap.quickTo(card, 'rotateY', { duration: 0.3, ease: 'power2.out' });
+        const yTo = gsap.quickTo(card, 'y', { duration: 0.32, ease: 'power2.out' });
+        const scaleTo = gsap.quickTo(card, 'scale', { duration: 0.34, ease: 'power2.out' });
+
+        const popEls = Array.from(card.querySelectorAll<HTMLElement>('.tilt-pop'));
+        const popMovers = popEls.map((el) => ({
+          xTo: gsap.quickTo(el, 'x', { duration: 0.32, ease: 'power2.out' }),
+          yTo: gsap.quickTo(el, 'y', { duration: 0.32, ease: 'power2.out' }),
+        }));
+
+        const onEnter = () => {
+          yTo(-6);
+          scaleTo(1.018);
+        };
 
         const onMove = (e: PointerEvent) => {
           const rect = card.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width;
-          const py = (e.clientY - rect.top) / rect.height;
+          const px = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+          const py = Math.min(Math.max((e.clientY - rect.top) / rect.height, 0), 1);
 
           card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
           card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
 
-          rotateYTo((px - 0.5) * 9);
-          rotateXTo((0.5 - py) * 9);
+          rotateYTo((px - 0.5) * 14);
+          rotateXTo((0.5 - py) * 14);
+          popMovers.forEach(({ xTo, yTo: pyTo }) => {
+            xTo((px - 0.5) * 8);
+            pyTo((py - 0.5) * 6);
+          });
         };
 
         const onLeave = () => {
           gsap.to(card, {
             rotateX: 0,
             rotateY: 0,
-            duration: 0.6,
-            ease: 'elastic.out(1, 0.55)',
+            y: 0,
+            scale: 1,
+            duration: 0.65,
+            ease: 'elastic.out(1, 0.52)',
             overwrite: 'auto',
+          });
+          popEls.forEach((el) => {
+            gsap.to(el, {
+              x: 0,
+              y: 0,
+              duration: 0.55,
+              ease: 'elastic.out(1, 0.55)',
+              overwrite: 'auto',
+            });
           });
         };
 
+        card.addEventListener('pointerenter', onEnter, { passive: true });
         card.addEventListener('pointermove', onMove, { passive: true });
         card.addEventListener('pointerleave', onLeave, { passive: true });
         cleanupHandlers.push(() => {
+          card.removeEventListener('pointerenter', onEnter);
           card.removeEventListener('pointermove', onMove);
           card.removeEventListener('pointerleave', onLeave);
         });

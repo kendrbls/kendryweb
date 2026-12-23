@@ -24,8 +24,8 @@ const STEPS: Step[] = [
   },
   {
     num: "02",
-    title: "Instalas tu app Android",
-    desc: "Te entregamos una aplicación privada en tu teléfono, sencilla y sin menús complicados.",
+    title: "Instalas tu app en el celular",
+    desc: "Te entregamos una aplicación privada en tu Android o iPhone, sencilla y sin menús complicados.",
     badge: "En tu bolsillo",
     accent: "#7dd3fc",
   },

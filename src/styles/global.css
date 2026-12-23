@@ -387,13 +387,17 @@ body {
   }
 }
 
-/* 3D interactive tilt cards + cursor spotlight */
+/* 3D interactive tilt cards + cursor spotlight + specular glass glare */
 .tilt-3d-card {
   position: relative;
   transform-style: preserve-3d;
   --mx: 50%;
   --my: 50%;
-  --spotlight-color: rgba(196, 240, 65, 0.14);
+  --spotlight-color: rgba(196, 240, 65, 0.16);
+  --card-accent: rgba(196, 240, 65, 0.5);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tilt-3d-card::before {
@@ -403,12 +407,29 @@ body {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.32s ease;
   background: radial-gradient(
-    420px circle at var(--mx) var(--my),
+    460px circle at var(--mx) var(--my),
     var(--spotlight-color),
-    transparent 62%
+    transparent 60%
   );
+  z-index: 1;
+}
+
+.tilt-3d-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+  background: radial-gradient(
+    240px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.14),
+    transparent 58%
+  );
+  mix-blend-mode: screen;
   z-index: 1;
 }
 
@@ -418,19 +439,33 @@ body {
 }
 
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .tilt-3d-card:hover::before {
+  .tilt-3d-card:hover {
+    border-color: var(--card-accent);
+    box-shadow:
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.36),
+      0 28px 72px rgba(0, 0, 0, 0.58),
+      0 0 36px color-mix(in oklab, var(--card-accent) 28%, transparent);
+  }
+  .tilt-3d-card:hover::before,
+  .tilt-3d-card:hover::after {
     opacity: 1;
   }
   .tilt-3d-card {
     will-change: transform;
   }
   .tilt-pop {
+    will-change: transform;
     transform: translateZ(26px);
   }
 }
 
-/* Mobile / touch: keep Liquid Glass spotlight shimmer and jewel float alive */
+/* Mobile / touch: lighter glass blur for silky 60fps scroll + subtle living shimmer */
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .liquid-glass-surface,
+  .liquid-glass-lime {
+    backdrop-filter: blur(12px) saturate(165%);
+    -webkit-backdrop-filter: blur(12px) saturate(165%);
+  }
   .tilt-3d-card {
     will-change: transform;
   }
@@ -447,6 +482,81 @@ body {
   .btn-animated::after {
     animation: mobileBtnSheen 4.8s ease-in-out infinite;
   }
+}
+
+/* Workflow animated connecting rail ("¿Cómo trabajamos tu página?") */
+.workflow-track {
+  position: relative;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.workflow-track-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #c4f041 0%, #7dd3fc 52%, #86efac 100%);
+  box-shadow: 0 0 14px rgba(196, 240, 65, 0.55);
+}
+
+.workflow-track-pulse {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: translateX(-120%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-track-pulse {
+    animation: trackPulse 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes trackPulse {
+  0% { transform: translateX(-120%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(1200%); opacity: 0; }
+}
+
+.workflow-step-card.is-step-lit {
+  border-color: var(--card-accent);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    0 18px 42px rgba(0, 0, 0, 0.48),
+    0 0 24px color-mix(in oklab, var(--card-accent) 26%, transparent);
+}
+
+.example-tab-btn {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.example-tab-btn:hover {
+  transform: translateY(-1px);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-panel-swap {
+  animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes jewelFloat {

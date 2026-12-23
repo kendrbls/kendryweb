@@ -4,7 +4,7 @@ const waEsencial = `${whatsappBase}${encodeURIComponent(
   "Hola Kendry, me interesa cotizar el Plan Web Esencial (desde $135)."
 )}`;
 const waControl = `${whatsappBase}${encodeURIComponent(
-  "Hola Kendry, me interesa el Plan Control Total (Web + App Android desde $220)."
+  "Hola Kendry, me interesa el Plan Control Total (Web + App Android/iPhone desde $220)."
 )}`;
 const waCustom = `${whatsappBase}${encodeURIComponent(
   "Hola Kendry, quiero pedir una cotización personalizada para mi negocio."
@@ -54,7 +54,7 @@ const workflowSteps = [
       <article
         data-reveal-3d
         class="pricing-card tilt-3d-card liquid-glass-surface group relative flex flex-col justify-between overflow-hidden rounded-[2rem] p-8 sm:p-10"
-        style="--spotlight-color: rgba(125, 211, 252, 0.16);"
+        style="--spotlight-color: rgba(125, 211, 252, 0.18); --card-accent: rgba(125, 211, 252, 0.55);"
       >
         <div
           class="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#7dd3fc]/18 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
@@ -113,7 +113,7 @@ const workflowSteps = [
       <article
         data-reveal-3d
         class="pricing-card tilt-3d-card liquid-glass-lime group relative flex flex-col justify-between overflow-hidden rounded-[2rem] p-8 sm:p-10"
-        style="--spotlight-color: rgba(196, 240, 65, 0.24);"
+        style="--spotlight-color: rgba(196, 240, 65, 0.26); --card-accent: rgba(196, 240, 65, 0.72);"
       >
         <div
           class="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-[#c4f041]/30 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
@@ -125,7 +125,7 @@ const workflowSteps = [
         ></div>
 
         <div>
-          <span class="text-sm font-bold text-[#c4f041]">Plan Recomendado · Web + App Android</span>
+          <span class="text-sm font-bold text-[#c4f041]">Plan Recomendado · Web + App en tu celular</span>
 
           <h3 class="mt-2.5 font-['Space_Grotesk'] text-2xl font-bold text-white">
             Control Total
@@ -152,7 +152,7 @@ const workflowSteps = [
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-1.5 h-2 w-2 shrink-0 rounded-sm bg-[#c4f041] shadow-[0_0_8px_#c4f041]" aria-hidden="true"></span>
-              <span><strong class="text-white">App Android exclusiva</strong> para editar textos, precios y horarios</span>
+              <span><strong class="text-white">App exclusiva para Android y iPhone</strong> para editar textos, precios y horarios</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-1.5 h-2 w-2 shrink-0 rounded-sm bg-[#c4f041] shadow-[0_0_8px_#c4f041]" aria-hidden="true"></span>
@@ -193,34 +193,55 @@ const workflowSteps = [
         </span>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-3">
-        {workflowSteps.map((item) => (
-          <div
-            data-reveal-3d
-            class="tilt-3d-card liquid-glass-surface group relative overflow-hidden rounded-2xl p-5 transition-colors duration-300 hover:border-white/30"
-            style={`--spotlight-color: ${item.spotlight};`}
-          >
-            <div
-              class="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full opacity-20 blur-2xl transition-opacity duration-500 group-hover:opacity-45"
-              style={`background-color: ${item.accent};`}
-              aria-hidden="true"
-            />
-            <div class="tilt-pop flex items-center gap-2.5">
-              <span
-                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-['Space_Grotesk'] text-xs font-bold text-[#090a0f] transition-transform duration-300 group-hover:scale-110"
-                style={`background-color: ${item.accent}; box-shadow: 0 0 16px ${item.accent}45;`}
-              >
-                {item.num}
-              </span>
-              <h4 class="font-['Space_Grotesk'] text-sm font-bold text-white sm:text-base">
-                {item.title}
-              </h4>
+      <div data-workflow-grid class="relative">
+        {/* Animated connecting progress rail cleanly above the 3 cards */}
+        <div class="mb-5 hidden md:block" aria-hidden="true">
+          <div class="relative mx-4">
+            <div class="workflow-track">
+              <div class="workflow-track-fill"></div>
+              <div class="workflow-track-pulse"></div>
             </div>
-            <p class="mt-2.5 text-xs leading-relaxed text-[#c2c9d4] sm:text-sm">
-              {item.desc}
-            </p>
+            <div class="pointer-events-none absolute inset-x-0 top-1/2 grid -translate-y-1/2 grid-cols-3 gap-4">
+              {workflowSteps.map((item) => (
+                <div class="flex items-center pl-4">
+                  <span
+                    class="h-3 w-3 rounded-full ring-4 ring-[#090a0f]"
+                    style={`background-color: ${item.accent}; box-shadow: 0 0 14px ${item.accent};`}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
-        ))}
+        </div>
+
+        <div class="relative z-10 grid gap-4 md:grid-cols-3">
+          {workflowSteps.map((item) => (
+            <div
+              class="workflow-step-card tilt-3d-card liquid-glass-surface group relative overflow-hidden rounded-2xl p-5"
+              style={`--spotlight-color: ${item.spotlight}; --card-accent: ${item.accent}88;`}
+            >
+              <div
+                class="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full opacity-20 blur-2xl transition-opacity duration-500 group-hover:opacity-55"
+                style={`background-color: ${item.accent};`}
+                aria-hidden="true"
+              />
+              <div class="tilt-pop flex items-center gap-2.5">
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-['Space_Grotesk'] text-xs font-bold text-[#090a0f] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
+                  style={`background-color: ${item.accent}; box-shadow: 0 0 20px ${item.accent}55;`}
+                >
+                  {item.num}
+                </span>
+                <h4 class="font-['Space_Grotesk'] text-sm font-bold text-white sm:text-base">
+                  {item.title}
+                </h4>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-[#c2c9d4] sm:text-sm">
+                {item.desc}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
 
