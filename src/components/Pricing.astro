@@ -1,10 +1,10 @@
 ---
 const whatsappBase = "https://wa.me/50684531250?text=";
 const waEsencial = `${whatsappBase}${encodeURIComponent(
-  "Hola Kendry, me interesa cotizar el Plan Web Esencial (desde $135)."
+  "Hola Kendry, me interesa cotizar el Plan Web Esencial (desde ₡35 000)."
 )}`;
 const waControl = `${whatsappBase}${encodeURIComponent(
-  "Hola Kendry, me interesa el Plan Control Total (Web + App Android/iPhone desde $220)."
+  "Hola Kendry, me interesa el Plan Control Total (Web + App Android/iPhone desde ₡65 000, sin mensualidad)."
 )}`;
 const waCustom = `${whatsappBase}${encodeURIComponent(
   "Hola Kendry, quiero pedir una cotización personalizada para mi negocio."
@@ -71,12 +71,12 @@ const workflowSteps = [
             Ideal si quieres darte a conocer rápido con una página profesional, moderna y lista para recibir clientes.
           </p>
 
-          <div class="mt-6 flex items-baseline gap-2">
+          <div class="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span class="text-xs font-medium text-[#a8b1bf] uppercase">Desde</span>
-            <span class="font-['Space_Grotesk'] text-5xl font-bold tracking-tight text-white">
-              $135
+            <span class="font-['Space_Grotesk'] text-4xl font-bold tracking-tight whitespace-nowrap text-white sm:text-5xl">
+              ₡35 000
             </span>
-            <span class="text-sm text-[#c2c9d4]">USD · pago único</span>
+            <span class="text-sm text-[#c2c9d4]">pago único · sin mensualidad</span>
           </div>
 
           <ul class="mt-7 space-y-3 border-t border-white/12 pt-6 text-sm text-[#e4e4e7]">
@@ -134,15 +134,17 @@ const workflowSteps = [
             Tu página web con animaciones llamativas más tu propia app en el celular para cambiar textos y fotos cuando quieras.
           </p>
 
-          <div class="mt-6 flex flex-wrap items-baseline gap-2">
-            <span class="text-xs font-bold text-[#d8f584] uppercase">Desde</span>
-            <span class="font-['Space_Grotesk'] text-5xl font-bold tracking-tight text-white">
-              $220
-            </span>
-            <span class="text-sm font-semibold text-[#e8f7c0]">USD</span>
-            <span class="text-xs font-medium text-[#d4eab0]">
-              (+ $12/mes de mantenimiento y nube)
-            </span>
+          <div class="mt-6">
+            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span class="text-xs font-bold text-[#d8f584] uppercase">Desde</span>
+              <span class="font-['Space_Grotesk'] text-4xl font-bold tracking-tight whitespace-nowrap text-white sm:text-5xl">
+                ₡65 000
+              </span>
+              <span class="text-sm font-semibold text-[#e8f7c0]">pago único</span>
+            </div>
+            <p class="mt-1.5 text-xs font-medium text-[#d4eab0]">
+              Sin mensualidad · 1er año en línea incluido (luego renovación anual baja)
+            </p>
           </div>
 
           <ul class="mt-7 space-y-3 border-t border-[#c4f041]/25 pt-6 text-sm font-medium text-[#f4f8ec]">
